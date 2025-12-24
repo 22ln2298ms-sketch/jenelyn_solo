@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>NekoNest Gallery — nekos.best API</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background ambiance -->
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <!-- Maneki Neko Overseer (top-left) -->
+      <div class="neko">
+        <img src="maneki_neko.gif" alt="Maneki Neko Overseer" />
+      </div>
+
+      <div class="brand">
+        <div class="brand-title">Gallery</div>
+      
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <!-- Search (also powers suggestions dropdown) -->
+      <div class="search-wrap" role="search">
+        <label class="sr-only" for="searchInput">Search category</label>
+        <input
+          id="searchInput"
+          class="search"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="Search category (e.g., neko, hug, smile)…"
+        />
+        <div id="suggestions" class="suggestions" role="listbox" aria-label="Category suggestions"></div>
+      </div>
+
+      <!-- Category select -->
+      <div class="control">
+        <label class="control-label" for="categorySelect">Category</label>
+        <select id="categorySelect" class="select" aria-label="Category select"></select>
+      </div>
+
+      <!-- Amount select -->
+      <div class="control">
+        <label class="control-label" for="amountSelect">Amount</label>
+        <select id="amountSelect" class="select" aria-label="Amount select">
+          <option value="1">1</option>
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button id="fetchBtn" class="btn primary" type="button">Fetch</button>
+      <button id="loadMoreBtn" class="btn" type="button">Load more</button>
+      <button id="randomBtn" class="btn" type="button">Random</button>
+
+      <button id="favoritesBtn" class="btn" type="button" aria-pressed="false" title="View favorites">
+        Favorites
+        <span id="favCount" class="pill">0</span>
+      </button>
+
+      <button id="docsBtn" class="btn" type="button">API Docs</button>
+
+      <button id="themeBtn" class="btn ghost" type="button" aria-pressed="false" title="Toggle theme">
+        Theme
+      </button>
+    </div>
+  </header>
+
+  <!-- Status / Errors -->
+  <section class="statusbar" aria-live="polite" aria-atomic="true">
+    <div id="loading" class="loading hidden">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loadingText">Loading…</span>
+    </div>
+    <div id="errorBox" class="error hidden"></div>
+  </section>
+
+  <!-- Main content -->
+  <main class="main">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="panelTitle" class="panel-title">Latest results</h2>
+        <div id="panelMeta" class="panel-meta"></div>
+      </div>
+
+      <div id="results" class="grid" aria-label="Results container"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <div class="empty-title">No results yet</div>
+        <div class="empty-sub">Pick a category, then hit <b>Fetch</b>.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer credits -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Credits:</span>
+      <span class="footer-pill">API source: nekos.best</span>
+      <span class="footer-pill">UI theme: peach / pink</span>
+      <span class="footer-note">This project is for educational use and uses only SFW endpoints.</span>
+    </div>
+  </footer>
+
+  <!-- API Docs Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalTitle" class="modal-title">nekos.best — API Documentation (Project Notes)</div>
+          <div class="modal-sub">Scrollable reference for the rubric</div>
+        </div>
+        <button id="closeModalBtn" class="btn ghost" type="button">Close</button>
+      </div>
+
+      <div class="modal-body" id="docsBody">
+        <!-- Filled by script.js (markdown-ish HTML) -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

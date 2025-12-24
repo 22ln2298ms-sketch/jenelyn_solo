@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OpenWeather — Manila by Default</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <main class="app" id="app" data-mode="light" data-cycle="day">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">Weather</div>
+        <div class="brand__sub">OpenWeather API</div>
+      </div>
+
+      <div class="toggles">
+        <button class="btn ghost" id="cycleBtn" type="button" aria-label="Toggle day/night">
+          Day / Night
+        </button>
+        <button class="btn" id="modeBtn" type="button" aria-label="Toggle light/dark">
+          Light / Dark
+        </button>
+      </div>
+    </header>
+
+    <section class="search">
+      <form id="searchForm" class="searchbox" autocomplete="off">
+        <div class="field">
+          <input id="cityInput" class="input" type="text" placeholder="Search a city (e.g., Manila, Tokyo, Paris)"/>
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions"></div>
+        </div>
+        <button class="btn" type="submit">Search</button>
+      </form>
+
+      <div class="pill" id="statusPill">Default: Manila</div>
+    </section>
+
+    <section class="grid">
+      <article class="card current" id="currentCard" aria-live="polite">
+        <div class="current__left">
+          <div class="current__place" id="currentPlace">—</div>
+          <div class="current__meta" id="currentMeta">—</div>
+        </div>
+
+        <div class="current__right">
+          <div class="current__icon" id="currentIcon">⛅</div>
+          <div class="current__temp">
+            <span id="currentTemp">—</span><span class="unit">°C</span>
+          </div>
+          <div class="current__desc" id="currentDesc">—</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Humidity</div>
+            <div class="stat__value" id="currentHum">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Feels like</div>
+            <div class="stat__value" id="currentFeels">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Wind</div>
+            <div class="stat__value" id="currentWind">—</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card forecast">
+        <div class="card__head">
+          <h2 class="card__title">5-Day Forecast</h2>
+          <div class="card__hint">Daily summary from 3-hour forecasts</div>
+        </div>
+        <div class="forecast__grid" id="forecastGrid"></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__left">
+        <span class="dot"></span>
+        <span>Powered by OpenWeather</span>
+      </div>
+      <div class="foot__right" id="lastUpdated">—</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

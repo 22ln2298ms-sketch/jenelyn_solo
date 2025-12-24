@@ -1,0 +1,683 @@
+/* ============================================================
+   NekoNest Gallery — style.css
+   Theme: peach / pink (inspired by maneki_neko.gif)
+   Layout: single-row navbar + grid results below
+   ============================================================ */
+
+:root{
+  --bg0: #fff1f3;       /* rose-50 */
+  --bg1: #ffe4e6;       /* rose-100 */
+  --bg2: #ffd1dc;       /* blush */
+  --ink: rgba(25, 18, 22, 0.92);
+  --muted: rgba(25, 18, 22, 0.68);
+
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel2: rgba(255, 255, 255, 0.58);
+  --stroke: rgba(240, 78, 108, 0.18);
+  --stroke2: rgba(240, 78, 108, 0.26);
+
+  --pink: #fb7185;
+  --pink2:#f43f5e;
+  --peach:#fda4af;
+  --cream:#fff7ed;
+  --shadow: 0 22px 55px rgba(25,18,22,0.16);
+
+  --radius: 18px;
+  --radius2: 14px;
+
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad:  #ef4444;
+
+  --focus: rgba(244, 63, 94, 0.35);
+}
+
+/* Darker “night peach” theme */
+body[data-theme="night"]{
+  --bg0: #170b10;
+  --bg1: #241018;
+  --bg2: #351726;
+
+  --ink: rgba(255, 238, 244, 0.92);
+  --muted: rgba(255, 238, 244, 0.66);
+
+  --panel: rgba(34, 14, 22, 0.72);
+  --panel2: rgba(34, 14, 22, 0.55);
+  --stroke: rgba(251, 113, 133, 0.20);
+  --stroke2: rgba(251, 113, 133, 0.30);
+
+  --shadow: 0 26px 70px rgba(0,0,0,0.55);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Background ambiance */
+.bg{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 540px at 18% 12%, rgba(244,63,94,0.22), transparent 58%),
+    radial-gradient(700px 480px at 78% 22%, rgba(253,164,175,0.26), transparent 56%),
+    radial-gradient(900px 620px at 52% 86%, rgba(251,113,133,0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1) 55%, var(--bg2));
+  filter: saturate(1.05);
+}
+
+/* ============================================================
+   NAVBAR — SINGLE ROW, PERFECT ALIGNMENT
+   ============================================================ */
+
+.navbar{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;          /* key: everything centers vertically */
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 14px;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.28));
+  border-bottom: 1px solid var(--stroke);
+
+  overflow: visible;
+}
+
+body[data-theme="night"] .navbar{
+  background: linear-gradient(180deg, rgba(34,14,22,0.70), rgba(34,14,22,0.44));
+}
+
+/* Left block */
+.nav-left{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  min-width: 240px;
+}
+
+.neko{
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.neko img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand{ min-width: 0; }
+.brand-title{
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  font-size: 15px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub{
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Center controls: flex row, can shrink */
+.nav-center{
+  display: flex;
+  align-items: center;          /* align to button height */
+  justify-content: center;
+  gap: 10px;
+
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Right actions: stays right */
+.nav-right{
+  display: flex;
+  align-items: center;          /* align to same row */
+  justify-content: flex-end;
+  gap: 10px;
+
+  flex: 0 0 auto;
+  min-width: max-content;
+}
+
+/* ============================================================
+   CONTROLS — INLINE LABELS (so row height is consistent)
+   ============================================================ */
+
+.control{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* labels become inline “chips” */
+.control-label{
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.35);
+}
+
+body[data-theme="night"] .control-label{
+  background: rgba(34,14,22,0.40);
+}
+
+/* Search */
+.search-wrap{
+  position: relative;
+  width: min(440px, 100%);
+  min-width: 220px;
+}
+
+.search{
+  width: 100%;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0 12px;
+  outline: none;
+  box-shadow: 0 10px 30px rgba(25,18,22,0.10);
+}
+.search::placeholder{ color: rgba(25,18,22,0.45); }
+body[data-theme="night"] .search::placeholder{ color: rgba(255,238,244,0.45); }
+
+/* Selects */
+.select{
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0 10px;
+  outline: none;
+
+  /* default size for Category, etc. */
+  min-width: 150px;
+}
+
+/* ✅ Amount dropdown: tighter width so everything fits */
+#amountSelect.select,
+select#amountSelect.select{
+  min-width: 110px;
+  width: 110px;
+  max-width: 110px;
+  padding-right: 28px; /* room for arrow */
+}
+
+.select:focus,
+.search:focus{
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+/* Suggestions dropdown */
+.suggestions{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: none;
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 40;
+}
+.suggestions.open{ display: block; }
+.sugg-item{
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.sugg-item:last-child{ border-bottom: 0; }
+.sugg-item:hover{
+  background: rgba(251,113,133,0.12);
+}
+.sugg-name{
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.sugg-type{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn{
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  white-space: nowrap;
+  min-width: 98px;
+
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  box-shadow: 0 10px 26px rgba(25,18,22,0.10);
+  font-weight: 750;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(25,18,22,0.14);
+}
+.btn:active{ transform: translateY(0px); }
+.btn:disabled{
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.primary{
+  border-color: rgba(244,63,94,0.40);
+  background: linear-gradient(180deg, rgba(251,113,133,0.34), rgba(244,63,94,0.18));
+}
+.btn.ghost{
+  background: transparent;
+  box-shadow: none;
+}
+
+/* stable widths */
+.nav-right #fetchBtn{ min-width: 110px; }
+.nav-right #loadMoreBtn{ min-width: 120px; }
+.nav-right #randomBtn{ min-width: 110px; }
+.nav-right #favoritesBtn{ min-width: 140px; }
+.nav-right #docsBtn{ min-width: 110px; }
+.nav-right #themeBtn{ min-width: 98px; }
+
+.pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke2);
+  background: rgba(251,113,133,0.14);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+
+.statusbar{
+  padding: 10px 14px 0 14px;
+}
+.loading{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(25,18,22,0.10);
+}
+.spinner{
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(244,63,94,0.22);
+  border-top-color: rgba(244,63,94,0.70);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin{ to { transform: rotate(360deg); } }
+
+.error{
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(239,68,68,0.10);
+  border: 1px solid rgba(239,68,68,0.28);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.hidden{ display: none !important; }
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.main{
+  padding: 14px;
+  display: grid;
+  place-items: center;
+}
+.panel{
+  width: min(1180px, 100%);
+  background: var(--panel2);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.panel-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 4px 12px 4px;
+}
+.panel-title{
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+.panel-meta{
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Grid cards */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card{
+  border-radius: var(--radius2);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(25,18,22,0.12);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 45px rgba(25,18,22,0.16);
+}
+
+.media{
+  position: relative;
+  aspect-ratio: 16/12;
+  background: linear-gradient(180deg, rgba(251,113,133,0.14), rgba(253,164,175,0.10));
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.badge{
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid var(--stroke2);
+  font-size: 12px;
+  font-weight: 900;
+}
+body[data-theme="night"] .badge{
+  background: rgba(34,14,22,0.72);
+}
+
+.card-body{
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.meta{
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.meta a{
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(244,63,94,0.35);
+}
+.meta a:hover{ color: var(--pink2); }
+
+.card-actions{
+  display: flex;
+  gap: 10px;
+}
+.smallbtn{
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(251,113,133,0.10);
+  cursor: pointer;
+  font-weight: 850;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.smallbtn:hover{ background: rgba(251,113,133,0.18); }
+
+.smallbtn.danger{
+  background: rgba(239,68,68,0.10);
+  border-color: rgba(239,68,68,0.22);
+}
+.smallbtn.danger:hover{ background: rgba(239,68,68,0.16); }
+
+.empty{
+  text-align: center;
+  padding: 28px 12px 18px 12px;
+  color: var(--muted);
+}
+.empty-title{
+  font-weight: 900;
+  color: var(--ink);
+}
+.empty-sub{ margin-top: 6px; }
+
+/* Footer */
+.footer{
+  padding: 18px 14px 26px 14px;
+  display: grid;
+  place-items: center;
+}
+.footer-inner{
+  width: min(1180px, 100%);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.footer-pill{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--muted);
+}
+.footer-note{ font-size: 12px; }
+
+/* Modal */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.38);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 60;
+}
+.modal{
+  width: min(980px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--stroke2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.modal-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.modal-title{ font-weight: 950; }
+.modal-sub{
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.modal-body{
+  padding: 14px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Docs typography */
+.docs h3{
+  margin: 14px 0 8px 0;
+  font-size: 15px;
+}
+.docs p, .docs li{
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 6px 0;
+}
+.docs code{
+  background: rgba(251,113,133,0.12);
+  border: 1px solid var(--stroke);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+.docs pre{
+  background: rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.10);
+  padding: 12px;
+  border-radius: 14px;
+  overflow: auto;
+}
+body[data-theme="night"] .docs pre{
+  background: rgba(0,0,0,0.22);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Accessibility helper */
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1180px){
+  .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .control-label{ display: none; }
+  .select{ min-width: 140px; }
+
+  /* keep Amount compact too */
+  #amountSelect.select,
+  select#amountSelect.select{
+    min-width: 100px;
+    width: 100px;
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 980px){
+  .navbar{
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-left{
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-center{
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .nav-right{
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px){
+  .search-wrap{ width: 100%; min-width: 0; }
+  .select{ min-width: 130px; }
+  #amountSelect.select,
+  select#amountSelect.select{
+    min-width: 96px;
+    width: 96px;
+    max-width: 96px;
+  }
+  .grid{ grid-template-columns: 1fr; }
+}
